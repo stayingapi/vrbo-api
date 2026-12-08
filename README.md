@@ -18,7 +18,7 @@ Search live Vrbo stays with one HTTPS call — a bearer token, no SDK, no partne
 
 ```bash
 curl -s "https://api.stayingapi.com/v1/search" \
-  -G --data-urlencode "location=Split, HR" \
+  -G --data-urlencode "location=Split, Croatia" \
   --data-urlencode "platforms=vrbo" \
   --data-urlencode "limit=5" \
   -H "Authorization: Bearer $STAYINGAPI_KEY" \
@@ -38,7 +38,7 @@ The Vrbo data surface maps to these REST endpoints — each one HTTPS call, retu
 - **Price compare** — `GET /v1/price-compare` — Cross-OTA price comparison for one property — the flagship endpoint.
 - **Availability** — `GET /v1/availability` — Day-by-day availability for a known listing over a date window.
 - **Listing** — `GET /v1/listing/{platform}/{id}` — Full listing detail — amenities, photos, host, and optional live price.
-- **Reviews** — `GET /v1/reviews` — Normalized, paginated reviews for one listing.
+- **Reviews** — `GET /v1/reviews` — Normalized reviews for one listing.
 - **Account** — `GET /v1/account` — Check your plan, credit balance and rate limit — programmatically.
 
 Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). Per-endpoint references: [`endpoints/`](endpoints/).
@@ -53,7 +53,7 @@ Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). 
 - **Vrbo-vs-Airbnb competitive pricing** — Benchmark a listing’s nightly price against comparable Vrbo and Airbnb inventory for the same dates; feed a pricing engine that sees both closed platforms at once.
 - **Portfolio & market benchmarking** — Track a portfolio’s Vrbo listings against the local competitive set — rating, amenities, price, availability — in one normalized feed.
 - **Availability monitoring & price-drop alerts** — Poll /v1/availability for a Vrbo property and date range; fire a Slack, email, or Telegram alert on a change or a price drop — shippable from /workflows in minutes.
-- **Multi-platform availability checks** — The executive-retreat agency that “stopped checking availability by hand across four platforms” now makes one call and gets Vrbo, Airbnb, Booking, and Google together.
+- **Multi-platform availability checks** — The executive-retreat agency that “stopped checking availability by hand across four platforms” now runs one search across Vrbo, Airbnb, Booking and Google, then checks each shortlisted calendar.
 - **Travel-planning & sourcing agents** — Give your AI agent a dependable accommodation tool: “house with a pool near Murter, July 13–20, 2 adults + 2 kids” → real, normalized Vrbo results via the native MCP server.
 
 ---
