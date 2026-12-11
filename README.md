@@ -51,7 +51,7 @@ Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). 
 
 - **STR investment & arbitrage underwriting** — Pull live Vrbo nightly rates and availability for a target market, combine with occupancy signals, and underwrite a deal in your own model — across Vrbo and Airbnb, not just one source.
 - **Vrbo-vs-Airbnb competitive pricing** — Benchmark a listing’s nightly price against comparable Vrbo and Airbnb inventory for the same dates; feed a pricing engine that sees both closed platforms at once.
-- **Portfolio & market benchmarking** — Track a portfolio’s Vrbo listings against the local competitive set — rating, amenities, price, availability — in one normalized feed.
+- **Portfolio & market benchmarking** — Track a portfolio’s Vrbo listings against the local competitive set (guest rating from /v1/listing, price, availability) in one normalized feed.
 - **Availability monitoring & price-drop alerts** — Poll /v1/availability for a Vrbo property and date range; fire a Slack, email, or Telegram alert on a change or a price drop — shippable from /workflows in minutes.
 - **Multi-platform availability checks** — Instead of checking availability by hand on four sites, run one search across Vrbo, Airbnb, Booking and Google, then check each shortlisted calendar.
 - **Travel-planning & sourcing agents** — Give your AI agent a dependable accommodation tool: “house with a pool near Murter, July 13–20, 2 adults + 2 kids” → real, normalized Vrbo results via the native MCP server.
